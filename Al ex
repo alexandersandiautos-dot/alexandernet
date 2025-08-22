@@ -1,0 +1,617 @@
+```jsx
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+// Importar iconos de lucide-react
+import { Trophy, BookOpen, CheckCircle, ArrowRight, Star, Heart, Play, Pause, Refresh } from "lucide-react";
+
+const App = () => {
+  // Datos de animales para las tarjetas de recompensa
+  const animals = [
+    {
+      id: 1,
+      name: "Oso Polar",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Oso+Polar",
+      description: "El oso polar es un gran depredador que vive en el Ártico. Tiene una piel blanca que lo ayuda a camuflarse en la nieve.",
+      habitat: "Ártico"
+    },
+    {
+      id: 2,
+      name: "Foca",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Foca",
+      description: "Las focas son mamíferos marinos que pueden nadar muy rápido y se alimentan de peces y calamares.",
+      habitat: "Océano Ártico"
+    },
+    {
+      id: 3,
+      name: "Pingüino",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Pingüino",
+      description: "Los pingüinos no pueden volar, pero son excelentes nadadores. Viven en regiones frías como la Antártida.",
+      habitat: "Antártida"
+    },
+    {
+      id: 4,
+      name: "Bailarín de Nieve",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Bailarín+de+Nieve",
+      description: "Este pequeño animal es experto en camuflaje. Su pelaje blanco le permite pasar desapercibido en la nieve.",
+      habitat: "Montañas nevadas"
+    },
+    {
+      id: 5,
+      name: "Tiburón Ballena",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Tiburón+Ballena",
+      description: "Aunque su nombre lo dice todo, el tiburón ballena es el pez más grande del mundo, pero come solo plancton.",
+      habitat: "Océanos tropicales"
+    },
+    {
+      id: 6,
+      name: "Panda Gigante",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Panda+Gigante",
+      description: "El panda gigante es un oso que se alimenta principalmente de bambú. Vive en las montañas de China.",
+      habitat: "China"
+    },
+    {
+      id: 7,
+      name: "Tigre de Amoy",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Tigre+de+Amoy",
+      description: "Este tigre es uno de los más raros del mundo. Es conocido por sus rayas oscuras sobre pelaje amarillo.",
+      habitat: "China"
+    },
+    {
+      id: 8,
+      name: "Aligátor del Yangtze",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Aligátor+del+Yangtze",
+      description: "Este reptil es uno de los aligátores más grandes del mundo. Vive en ríos de China.",
+      habitat: "Río Yangtze"
+    },
+    {
+      id: 9,
+      name: "Faisán Dorado",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Faisán+Dorado",
+      description: "Este pájaro tiene plumas brillantes de colores dorados y verdes. Es originario de Asia.",
+      habitat: "Asia"
+    },
+    {
+      id: 10,
+      name: "Lince Rojo",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Lince+Rojo",
+      description: "El lince rojo es un felino con orejas largas y manchas blancas. Vive en bosques de América del Norte.",
+      habitat: "América del Norte"
+    },
+    {
+      id: 11,
+      name: "Visonte Americano",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Visonte+Americano",
+      description: "Este animal es similar a un ciervo, pero con cuernos más pequeños. Vive en praderas de América del Norte.",
+      habitat: "América del Norte"
+    },
+    {
+      id: 12,
+      name: "Lobo Gris",
+      image: "https://placehold.co/300x200/ffffff/000000?text=Lobo+Gris",
+      description: "El lobo gris es un animal social que vive en manadas. Es conocido por su aullido característico.",
+      habitat: "América del Norte"
+    }
+  ];
+
+  // Ejercicios de lectura
+  const exercises = [
+    {
+      id: 1,
+      title: "Lee la palabra",
+      content: "gato",
+      options: ["gato", "perro", "pato"],
+      correct: 0,
+      hint: "Empieza con 'g' y termina con 'o'"
+    },
+    {
+      id: 2,
+      title: "Lee la palabra",
+      content: "casa",
+      options: ["casa", "mesa", "pata"],
+      correct: 0,
+      hint: "Empieza con 'c' y tiene 's' en medio"
+    },
+    {
+      id: 3,
+      title: "Lee la palabra",
+      content: "agua",
+      options: ["agua", "fuego", "tierra"],
+      correct: 0,
+      hint: "Empieza con 'a' y termina con 'a'"
+    },
+    {
+      id: 4,
+      title: "Lee la palabra",
+      content: "sol",
+      options: ["sol", "luna", "estrella"],
+      correct: 0,
+      hint: "Empieza con 's' y tiene 'o' en medio"
+    },
+    {
+      id: 5,
+      title: "Lee la palabra",
+      content: "oso",
+      options: ["oso", "león", "tigre"],
+      correct: 0,
+      hint: "Empieza con 'o' y tiene 's' en medio"
+    },
+    {
+      id: 6,
+      title: "Lee la palabra",
+      content: "pez",
+      options: ["pez", "ave", "mariposa"],
+      correct: 0,
+      hint: "Empieza con 'p' y termina con 'z'"
+    },
+    {
+      id: 7,
+      title: "Lee la palabra",
+      content: "libro",
+      options: ["libro", "cuaderno", "lapiz"],
+      correct: 0,
+      hint: "Empieza con 'l' y tiene 'b' en medio"
+    },
+    {
+      id: 8,
+      title: "Lee la palabra",
+      content: "manzana",
+      options: ["manzana", "naranja", "plátano"],
+      correct: 0,
+      hint: "Empieza con 'm' y tiene 'n' en medio"
+    },
+    {
+      id: 9,
+      title: "Lee la palabra",
+      content: "camión",
+      options: ["camión", "coche", "bicicleta"],
+      correct: 0,
+      hint: "Empieza con 'c' y termina con 'n'"
+    },
+    {
+      id: 10,
+      title: "Lee la palabra",
+      content: "nube",
+      options: ["nube", "lluvia", "sol"],
+      correct: 0,
+      hint: "Empieza con 'n' y termina con 'e'"
+    }
+  ];
+
+  // Estados
+  const [currentExercise, setCurrentExercise] = useState(0);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [showResult, setShowResult] = useState(false);
+  const [correctAnswers, setCorrectAnswers] = useState(0);
+  const [completedExercises, setCompletedExercises] = useState([]);
+  const [showAnimalCard, setShowAnimalCard] = useState(false);
+  const [currentAnimal, setCurrentAnimal] = useState(null);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [gameFinished, setGameFinished] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+
+  // Efecto para mostrar tarjeta de animal al completar ejercicio
+  useEffect(() => {
+    if (showResult && selectedOption === exercises[currentExercise].correct) {
+      const nextAnimalIndex = completedExercises.length;
+      if (nextAnimalIndex < animals.length) {
+        setCurrentAnimal(animals[nextAnimalIndex]);
+        setShowAnimalCard(true);
+      }
+    }
+  }, [showResult, selectedOption, currentExercise, completedExercises, animals]);
+
+  // Funciones
+  const handleOptionSelect = (index) => {
+    setSelectedOption(index);
+  };
+
+  const handleNextExercise = () => {
+    if (selectedOption === exercises[currentExercise].correct) {
+      setCorrectAnswers(prev => prev + 1);
+      setCompletedExercises(prev => [...prev, currentExercise]);
+    }
+
+    if (currentExercise < exercises.length - 1) {
+      setCurrentExercise(prev => prev + 1);
+      setSelectedOption(null);
+      setShowResult(false);
+      setShowHint(false);
+    } else {
+      setGameFinished(true);
+      setGameStarted(false);
+    }
+  };
+
+  const handleStartGame = () => {
+    setGameStarted(true);
+    setCurrentExercise(0);
+    setSelectedOption(null);
+    setShowResult(false);
+    setCorrectAnswers(0);
+    setCompletedExercises([]);
+    setShowAnimalCard(false);
+    setCurrentAnimal(null);
+  };
+
+  const handleResetGame = () => {
+    setGameStarted(false);
+    setGameFinished(false);
+    setCurrentExercise(0);
+    setSelectedOption(null);
+    setShowResult(false);
+    setCorrectAnswers(0);
+    setCompletedExercises([]);
+    setShowAnimalCard(false);
+    setCurrentAnimal(null);
+  };
+
+  const handleShowHint = () => {
+    setShowHint(true);
+  };
+
+  const handleCloseAnimalCard = () => {
+    setShowAnimalCard(false);
+    if (currentExercise < exercises.length - 1) {
+      setCurrentExercise(prev => prev + 1);
+      setSelectedOption(null);
+      setShowResult(false);
+      setShowHint(false);
+    } else {
+      setGameFinished(true);
+      setGameStarted(false);
+    }
+  };
+
+  // Animaciones
+  const exerciseVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.5 } }
+  };
+
+  const resultVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { duration: 0.3 } }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+      {/* Header */}
+      <header className="bg-white shadow-lg border-b border-gray-200">
+        <div className="max-w-6xl mx-auto px-4 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-white">
+                <BookOpen size={24} />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold text-gray-800">Lector Junior</h1>
+                <p className="text-gray-600">Aprende a leer con animales</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">{correctAnswers}</div>
+                <div className="text-sm text-gray-600">Correctas</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-600">{completedExercises.length}</div>
+                <div className="text-sm text-gray-600">Completadas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        {!gameStarted && !gameFinished ? (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-center space-y-8"
+          >
+            <div className="bg-white rounded-2xl shadow-xl p-8 max-w-2xl mx-auto">
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mb-6">
+                  <Star size={32} className="text-white" />
+                </div>
+                <h2 className="text-4xl font-bold text-gray-800 mb-4">¡Bienvenido!</h2>
+                <p className="text-lg text-gray-600 mb-6">
+                  Practica tu lectura con ejercicios divertidos sobre animales.
+                  Cada vez que aciertes, ganarás una tarjeta con información interesante.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6 mb-8">
+                <div className="bg-gradient-to-br from-yellow-100 to-orange-100 p-6 rounded-xl">
+                  <div className="text-4xl mb-2">📚</div>
+                  <h3 className="font-bold text-gray-800 mb-2">Practica lectura</h3>
+                  <p className="text-gray-600 text-sm">Lee palabras y oraciones simples</p>
+                </div>
+                <div className="bg-gradient-to-br from-green-100 to-teal-100 p-6 rounded-xl">
+                  <div className="text-4xl mb-2">🎁</div>
+                  <h3 className="font-bold text-gray-800 mb-2">Gana tarjetas</h3>
+                  <p className="text-gray-600 text-sm">Descubre animales fascinantes</p>
+                </div>
+                <div className="bg-gradient-to-br from-purple-100 to-pink-100 p-6 rounded-xl">
+                  <div className="text-4xl mb-2">🎯</div>
+                  <h3 className="font-bold text-gray-800 mb-2">Mejora tu lectura</h3>
+                  <p className="text-gray-600 text-sm">Avanza con confianza</p>
+                </div>
+              </div>
+
+              <button
+                onClick={handleStartGame}
+                className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold py-4 px-8 rounded-full text-xl hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+              >
+                <Play size={20} className="inline mr-2" /> Comenzar Juego
+              </button>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-lg p-6">
+              <h3 className="text-2xl font-bold text-gray-800 mb-4">¿Cómo funciona?</h3>
+              <ul className="space-y-3 text-gray-700">
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">1.</span>
+                  <span>Lee cuidadosamente cada palabra</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">2.</span>
+                  <span>Selecciona la opción correcta</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">3.</span>
+                  <span>Si aciertas, ganas una tarjeta de animal</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">4.</span>
+                  <span>Continúa hasta completar todos los ejercicios</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+        ) : gameStarted && !gameFinished ? (
+          <motion.div 
+            variants={exerciseVariants}
+            initial="hidden"
+            animate="visible"
+            className="bg-white rounded-2xl shadow-xl p-8 max-w-3xl mx-auto"
+          >
+            {/* Exercise Header */}
+            <div className="text-center mb-8">
+              <div className="flex items-center justify-center space-x-2 mb-4">
+                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+              </div>
+              <h2 className="text-3xl font-bold text-gray-800 mb-2">
+                {exercises[currentExercise].title}
+              </h2>
+              <div className="flex items-center justify-center space-x-2 text-sm text-gray-600">
+                <span>Ejercicio {currentExercise + 1} de {exercises.length}</span>
+                <span>•</span>
+                <span>{correctAnswers} correctas</span>
+              </div>
+            </div>
+
+            {/* Exercise Content */}
+            <div className="mb-8 text-center">
+              <div className="text-6xl font-bold text-gray-800 mb-6 tracking-wide">
+                {exercises[currentExercise].content}
+              </div>
+              
+              {showHint && (
+                <div className="bg-yellow-100 border-l-4 border-yellow-500 p-3 mb-6 rounded">
+                  <p className="text-yellow-800 text-sm">{exercises[currentExercise].hint}</p>
+                </div>
+              )}
+            </div>
+
+            {/* Options */}
+            <div className="space-y-4 mb-8">
+              {exercises[currentExercise].options.map((option, index) => (
+                <motion.button
+                  key={index}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => handleOptionSelect(index)}
+                  disabled={selectedOption !== null}
+                  className={`w-full p-4 text-left rounded-xl border-2 transition-all duration-200 ${
+                    selectedOption === null
+                      ? 'border-gray-300 hover:border-gray-400 cursor-pointer'
+                      : selectedOption === index
+                      ? option === exercises[currentExercise].options[exercises[currentExercise].correct]
+                        ? 'border-green-500 bg-green-50 text-green-800'
+                        : 'border-red-500 bg-red-50 text-red-800'
+                      : 'border-gray-200 cursor-default'
+                  }`}
+                >
+                  <div className="font-medium text-lg">{option}</div>
+                </motion.button>
+              ))}
+            </div>
+
+            {/* Controls */}
+            <div className="flex items-center justify-between">
+              <button
+                onClick={handleShowHint}
+                disabled={showHint || selectedOption !== null}
+                className={`px-6 py-3 rounded-full font-medium transition-colors ${
+                  showHint || selectedOption !== null
+                    ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                    : 'bg-yellow-500 text-white hover:bg-yellow-600'
+                }`}
+              >
+                <Heart size={18} className="inline mr-2" /> Pista
+              </button>
+              
+              <button
+                onClick={handleNextExercise}
+                disabled={selectedOption === null}
+                className={`px-8 py-3 rounded-full font-bold transition-all ${
+                  selectedOption === null
+                    ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 transform hover:scale-105'
+                }`}
+              >
+                <ArrowRight size={18} className="inline mr-2" /> Siguiente
+              </button>
+            </div>
+
+            {/* Result Feedback */}
+            {showResult && (
+              <motion.div 
+                variants={resultVariants}
+                initial="hidden"
+                animate="visible"
+                className="mt-6 text-center"
+              >
+                {selectedOption === exercises[currentExercise].correct ? (
+                  <div className="bg-green-100 border border-green-300 p-4 rounded-lg">
+                    <div className="flex items-center justify-center mb-2">
+                      <CheckCircle size={24} className="text-green-600 mr-2" />
+                      <span className="text-green-800 font-bold">¡Correcto!</span>
+                    </div>
+                    <p className="text-green-700">Excelente trabajo. ¡Has ganado una tarjeta de animal!</p>
+                  </div>
+                ) : (
+                  <div className="bg-red-100 border border-red-300 p-4 rounded-lg">
+                    <div className="flex items-center justify-center mb-2">
+                      <div className="text-red-600 mr-2">❌</div>
+                      <span className="text-red-800 font-bold">Incorrecto</span>
+                    </div>
+                    <p className="text-red-700">La respuesta correcta era: {exercises[currentExercise].options[exercises[currentExercise].correct]}</p>
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </motion.div>
+        ) : gameFinished ? (
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="bg-white rounded-2xl shadow-xl p-8 max-w-3xl mx-auto text-center"
+          >
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mb-6">
+                <Trophy size={40} className="text-white" />
+              </div>
+              <h2 className="text-4xl font-bold text-gray-800 mb-4">¡Felicitaciones!</h2>
+              <p className="text-xl text-gray-600 mb-6">
+                Has completado todos los ejercicios exitosamente
+              </p>
+            </div>
+
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-xl mb-8">
+              <div className="text-3xl font-bold text-gray-800 mb-2">
+                {correctAnswers} de {exercises.length} correctas
+              </div>
+              <div className="text-lg text-gray-600">
+                {Math.round((correctAnswers / exercises.length) * 100)}% de acierto
+              </div>
+            </div>
+
+            <div className="space-y-4 mb-8">
+              <div className="bg-gradient-to-r from-green-100 to-emerald-100 p-4 rounded-xl">
+                <p className="text-green-800 font-medium">¡Has ganado todas las tarjetas de animales!</p>
+              </div>
+              <div className="text-gray-700">
+                <p>Has aprendido muchas palabras nuevas y mejorado tu lectura.</p>
+                <p>Recuerda que practicar todos los días te ayudará a leer aún mejor.</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={handleResetGame}
+                className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold rounded-full hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+              >
+                <Refresh size={18} className="inline mr-2" /> Jugar de nuevo
+              </button>
+              <button
+                onClick={handleStartGame}
+                className="px-8 py-4 bg-gray-200 text-gray-800 font-bold rounded-full hover:bg-gray-300 transition-colors"
+              >
+                <Play size={18} className="inline mr-2" /> Nuevo juego
+              </button>
+            </div>
+          </motion.div>
+        ) : null}
+
+        {/* Animal Card Modal */}
+        <AnimatePresence>
+          {showAnimalCard && (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            >
+              <motion.div 
+                variants={cardVariants}
+                initial="hidden"
+                animate="visible"
+                className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative overflow-hidden"
+              >
+                <button
+                  onClick={handleCloseAnimalCard}
+                  className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+                >
+                  ✕
+                </button>
+                
+                <div className="text-center mb-6">
+                  <img 
+                    src={currentAnimal.image} 
+                    alt={currentAnimal.name}
+                    className="w-full h-48 object-cover rounded-xl mb-4"
+                  />
+                  <h3 className="text-3xl font-bold text-gray-800 mb-2">{currentAnimal.name}</h3>
+                  <div className="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                    {currentAnimal.habitat}
+                  </div>
+                </div>
+                
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-xl">
+                  <p className="text-gray-700 leading-relaxed">{currentAnimal.description}</p>
+                </div>
+                
+                <div className="mt-6 text-center">
+                  <button
+                    onClick={handleCloseAnimalCard}
+                    className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold rounded-full hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200"
+                  >
+                    Continuar
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 mt-12">
+        <div className="max-w-6xl mx-auto px-4 py-6 text-center">
+          <p className="text-gray-600">
+            Lector Junior - Práctica de lectura con animales
+          </p>
+          <p className="text-sm text-gray-500 mt-2">
+            Un juego educativo para mejorar la lectura fluida
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
